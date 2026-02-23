@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# When ready to deploy to IL2 Staging and Prod, these resources can be moved to the moodle-manifests/base folder
+resources:
+- deployment.yaml
+- service.yaml
+- pvc.yaml
+- cmi5-player-mysql

@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sql-lrs
+spec:
+  revisionHistoryLimit: 1
+  template:
+    metadata:
+      labels:
+        app: sql-lrs
+        app.kubernetes.io/name: sql-lrs
+        app.kubernetes.io/instance: sql-lrs-instance
+        app.kubernetes.io/version: 0.7.2
+    spec:
+      terminationGracePeriodSeconds: 15
+      imagePullSecrets:
+      - name: code-il2-pull-creds
+      containers:
+      - name: sql-lrs
+        image: sql-lrs/sql-lrs
+        imagePullPolicy: Always
+        envFrom:
+        - configMapRef:
+            name: app-name
+        - secretRef:
+            name: app-db-credentials
+        - secretRef:
+            name: moodle-psql-connect-info
+        env:
+          - name: LRSQL_ALLOW_ALL_ORIGINS
+            value: "true" 
+          - name: LRSQL_AUTH_BY_CRED_ID
+            value: "true"
+          - name: LRSQL_AUTHORITY_URL
+            value: "https://moodle.staging.dso.mil/sql-lrs"
+          - name: LRS_CLAMAV_HOST
+            value: "http://127.0.0.1"
+          - name: LRS_CLAMAV_PORT
+            value: "3310"
+          - name: LRSQL_ENABLE_ADMIN_DELETE_ACTOR
+            value: "true"
+          - name: LRS_ENABLE_CLAMAV
+            value: "true"
+          - name: LRSQL_ENABLE_REACTIONS
+            value: "true"
+          - name: LRSQL_JWT_EXP_LEEWAY
+            value: "1"
+          - name: LRSQL_JWT_EXP_TIME
+            value: "3600"
+          - name: LRSQL_JWT_NO_VAL
+            value: "true"
+          - name: LRSQL_JWT_NO_VAL_ISSUER
+            value: "iss"
+          - name: LRSQL_JWT_NO_VAL_LOGOUT_URL
+            value: "https://login.dso.mil/auth/realms/baby-yoda/protocol/openid-connect/logout"
+          - name: LRSQL_JWT_NO_VAL_ROLE
+            value: "/Platform One/Products/adl-ousd/lrsql/IL2/roles/ADMIN"
+          - name: LRSQL_JWT_NO_VAL_ROLE_KEY
+            value: "group-full"
+          - name: LRSQL_JWT_NO_VAL_UNAME
+            value: "preferred_username"
+          - name: LRSQL_LOG_LEVEL
+            value: INFO
+          - name: LRSQL_PROXY_PATH
+            value: "/sql-lrs"
+          - name: LRSQL_SEC_HEAD_CONTENT
+            value: "[default]"
+        resources:
+          limits:
+            cpu: 100m
+            memory: 512Mi
+          requests:
+            cpu: 10m
+            memory: 16Mi
+        volumeMounts:
+        - name: run-sql-lrs
+          mountPath: /lrsql/run-p1.sh
+          subPath: run-p1.sh
+      
+      - name: nginx
+        image: registry1.dso.mil/ironbank/opensource/nginx/nginx:1.26.2
+        imagePullPolicy: Always
+        resources:
+          limits:
+            memory: 4Gi
+            cpu: 1
+        volumeMounts:
+        - name: sql-lrs-nginx
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+      volumes:
+      - name: sql-lrs-nginx
+        configMap:
+          name: sql-lrs-nginx-config
+      - name: run-sql-lrs
+        configMap:
+          name: run-sql-lrs
+          defaultMode: 504

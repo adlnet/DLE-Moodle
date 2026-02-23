@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hello
+spec:
+  schedule: "*/3 * * * *"
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  concurrencyPolicy: Replace
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: hello
+            image: registry1.dso.mil/ironbank/redhat/ubi/ubi8:8.7
+            imagePullPolicy: IfNotPresent
+            command: ["/bin/bash", "-c", "curl moodle/admin/cron.php &&  curl -sf -XPOST http://127.0.0.1:15020/quitquitquit"]
+          restartPolicy: OnFailure
+      backoffLimit: 5

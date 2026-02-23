@@ -1,0 +1,515 @@
+b8ba3474 | Simeranjeet Sandhu | 2025-12-05 | Merge branch 'cmi5-plugin' into 'master'
+2569be3d | Simeranjeet Sandhu | 2025-12-05 | Upgrading cmi5 plugin
+4452f44b | Simeranjeet Sandhu | 2025-10-31 | Merge branch 'lang-update' into 'master'
+8821b3e3 | Simeranjeet Sandhu | 2025-10-31 | Updating en_us language pack
+91fed13f | Simeranjeet Sandhu | 2025-10-31 | Merge branch 'plugin-update' into 'master'
+8cade999 | Simeranjeet Sandhu | 2025-10-28 | Moodle upgraded to 5.1/Additional plugins updated
+6f03b2a3 | Simeranjeet Sandhu | 2025-10-17 | Merge branch 'plugin-update' into 'master'
+12e1546d | Simeranjeet Sandhu | 2025-10-17 | Updating RemUI plugins
+b0866bce | Florian Tolk | 2025-10-17 | Merge branch 'commentProxy' into 'master'
+cb2b0d5e | Florian Tolk | 2025-10-17 | Update file config.php
+0f16f7bc | Florian Tolk | 2025-10-14 | Merge branch 'breakingOnPurpose' into 'master'
+87ec0183 | Florian Tolk | 2025-10-10 | Turn on reverse proxy to debug performance issues in IL4
+fb3c5327 | Simeranjeet Sandhu | 2025-10-08 | Merge branch 'plugin-update' into 'master'
+287793fa | Simeranjeet Sandhu | 2025-10-08 | Uncommeted USER/RUN command at the end of Dockerfile
+a3cdebc3 | Simeranjeet Sandhu | 2025-10-08 | Merge branch 'plugin-update' into 'master'
+e9a5374c | Simeranjeet Sandhu | 2025-10-08 | Upgrading questionnaire plugin
+46b52a7a | Simeranjeet Sandhu | 2025-10-08 | Merge branch 'plugin-update' into 'master'
+02568950 | Simeranjeet Sandhu | 2025-10-08 | Upgrading RemUI plugins
+dbf3d0c8 | Simeranjeet Sandhu | 2025-10-08 | Merge branch 'plugin-update' into 'master'
+7cdb5c22 | Simeranjeet Sandhu | 2025-10-07 | Fixed block_site_monitor plugin install in Dockerfile
+79587bec | Simeranjeet Sandhu | 2025-10-07 | Merge branch 'plugin-update' into 'master'
+d127215b | Simeranjeet Sandhu | 2025-10-07 | Updating block_site_monitor plugin
+82d8a756 | Florian Tolk | 2025-10-06 | Merge branch 'revert-105f51f5' into 'master'
+f67f4f1d | Florian Tolk | 2025-10-06 | Revert "Merge branch 'test-reverseproxy' into 'master'"
+105f51f5 | Florian Tolk | 2025-10-06 | Merge branch 'test-reverseproxy' into 'master'
+c22f61a9 | Florian Tolk | 2025-10-06 | Update file config.php
+97be3758 | Simeranjeet Sandhu | 2025-10-02 | Merge branch 'cypress' into 'master'
+30104af1 | Simeranjeet Sandhu | 2025-10-02 | Updating admin cypress tests/temp removed other tests for troubleshooting
+6c2016fe | Simeranjeet Sandhu | 2025-10-01 | Merge branch 'cypress' into 'master'
+ee5c1ec9 | Simeranjeet Sandhu | 2025-10-01 | Fixed xmlUpload cypress tests/Temporarily disabled course/general tests
+a46b8474 | Simeranjeet Sandhu | 2025-10-01 | Merge branch 'cypress' into 'master'
+ed142216 | Simeranjeet Sandhu | 2025-09-30 | Fixed Admin/ cypress tests
+0eba847f | Simeranjeet Sandhu | 2025-09-25 | Merge branch 'upgrade-moodle' into 'master'
+5fb945f5 | Simeranjeet Sandhu | 2025-09-25 | Upgrading Moodle to 5.0.2 IB image
+28d9cee4 | Simeranjeet Sandhu | 2025-08-28 | Banner fix for edwiserreports plugin
+649b3211 | Florian Tolk | 2025-07-03 | Fixed html ownership
+ca572868 | Florian Tolk | 2025-07-03 | Cleaned up Dockerfile Also added a high layer change to force a rebuild of ADL-Staging
+ac029113 | Florian Tolk | 2025-07-01 | Merge branch 'revert-c074f462' into 'master'
+8c6443d7 | Florian Tolk | 2025-07-01 | Revert "Merge branch 'remui-update' into 'master'"
+c074f462 | Florian Tolk | 2025-07-01 | Merge branch 'remui-update' into 'master'
+66e2bbea | Michael Son | 2025-07-01 | update plugins
+c3cc2b11 | Michael Son | 2025-06-30 | Merge branch 'revert-743eca35' into 'master'
+87c2f585 | Michael Son | 2025-06-30 | Revert "Merge branch 'updare-remui-plugins' into 'master'"
+743eca35 | Simeranjeet Sandhu | 2025-06-30 | Merge branch 'updare-remui-plugins' into 'master'
+3617b409 | Michael Son | 2025-06-30 | replace edwiser tar files
+f74daaa8 | Simeranjeet Sandhu | 2025-06-26 | Upgrading adaptable theme for Moodle 5.0
+aa62b2d0 | Simeranjeet Sandhu | 2025-06-23 | Merge branch 'update_almondb' into 'master'
+1b3157b2 | Michael Son | 2025-06-20 | remove incorrect files
+3afeed6a | Michael Son | 2025-06-20 | correct file extension
+bafe2211 | Michael Son | 2025-06-20 | replace tar
+83eec3ab | Michael Son | 2025-06-20 | update almondb theme version
+ce3a2c71 | Simeranjeet Sandhu | 2025-06-09 | Reverted Moodle back to 5.0.0
+089ad23d | Simeranjeet Sandhu | 2025-06-09 | Moodle 4.5.2 test with cmi5
+3b94cbd4 | Simeranjeet Sandhu | 2025-06-05 | Upgrading Edwiser-RemUI plugins
+7c712a67 | Simeranjeet Sandhu | 2025-06-05 | Updating block_edwiser_site_monitor install path
+2f986212 | Simeranjeet Sandhu | 2025-06-04 | Adding moodle-block_edwiser_site_monitor v2.1.1 plugin
+cfddc85b | Simeranjeet Sandhu | 2025-06-04 | Upgrading block_site_monitor plugin
+e5431a77 | Simeranjeet Sandhu | 2025-05-28 | Merge branch 'Moodle5' into 'master'
+3ad7270c | Florian Tolk | 2025-05-14 | nuclear approach
+eaf0d370 | Florian Tolk | 2025-05-14 | Updated permissions
+6fd42807 | Florian Tolk | 2025-05-14 | update permissions
+13dbc346 | Florian Tolk | 2025-05-13 | Upgraded to Moodle 5
+1b3b9e18 | Florian Tolk | 2025-05-01 | Merge branch 'update_edwiserplugin' into 'master'
+32535121 | Michael Son | 2025-05-01 | remove local edwiser reports
+eb14a2a5 | Michael Son | 2025-04-30 | update edwiser plugin
+6b2909be | Michael Son | 2025-04-28 | revert dockerfile
+3aa7b1b2 | Michael Son | 2025-04-28 | resolve dockerfile
+d828e70b | Michael Son | 2025-04-28 | fix dockerfile
+3482a8f7 | Michael Son | 2025-04-28 | update edwiser reports plugin
+09ff8d72 | Simeranjeet Sandhu | 2025-04-21 | testing latest cmi5 player plugin
+b5501088 | Simeranjeet Sandhu | 2025-04-21 | Upgrading logstore xapi plugin
+51a8ec4d | Simeranjeet Sandhu | 2025-04-21 | Adding Moodle-mod_cmi5launch-1.0.0.tar.gz
+e267ba50 | Simeranjeet Sandhu | 2025-04-18 | Latest working cmi5 player plugin
+e46ce72b | Simeranjeet Sandhu | 2025-04-17 | Adding xapi directory
+d3294072 | Simeranjeet Sandhu | 2025-04-17 | Updating logstore xapi install path
+37405bb6 | Simeranjeet Sandhu | 2025-04-17 | Merge branch 'ci-fixes' into 'master'
+45036205 | Simeranjeet Sandhu | 2025-04-17 | Adding latest logstore xapi plugin
+54b713b6 | Simeranjeet Sandhu | 2025-04-17 | Merge branch 'ci-fixes' into 'master'
+89a3078d | Simeranjeet Sandhu | 2025-04-17 | Removing duplicate logstor e plugin
+3915c150 | Simeranjeet Sandhu | 2025-04-17 | Merge branch 'ci-fixes' into 'master'
+af1f6bd2 | Simeranjeet Sandhu | 2025-04-17 | Removing logstore_xapi plugin
+d606f715 | Simeranjeet Sandhu | 2025-04-16 | Merge branch 'ci-fixes' into 'master'
+d40bc81b | Simeranjeet Sandhu | 2025-04-16 | Updating cmi5/logstore xapi plugins
+114d813a | Simeranjeet Sandhu | 2025-04-15 | Updating cmi5 player plugin
+370ab0fc | Florian Tolk | 2025-04-14 | Merge branch 'edwiserreports-plugin' into 'master'
+604e2841 | Michael Son | 2025-04-14 | update dockerfile
+acd20cdf | Michael Son | 2025-04-14 | update edwiser reports plugin
+915fb796 | Simeranjeet Sandhu | 2025-04-03 | Merge branch 'ci-fixes' into 'master'
+97e2ee48 | Simeranjeet Sandhu | 2025-04-03 | base image upgraded to 4.5.2
+877fa99c | Simeranjeet Sandhu | 2025-04-02 | Updating cmi5 player plugin
+bc3057d4 | Florian Tolk | 2025-04-02 | Added autoenrol plugin
+6fad9c09 | Florian Tolk | 2025-03-24 | Removed old plugin
+301bbc50 | Florian Tolk | 2025-03-24 | Added my mentors plugin
+cf74aec1 | Florian Tolk | 2025-03-24 | Merge branch 'update-tar-files' into 'master'
+1474bb6f | Michael Son | 2025-03-24 | update tar files
+41559b3c | Simeranjeet Sandhu | 2025-03-21 | Merge branch 'newplugins20250319' into 'master'
+104dc548 | Michael Son | 2025-03-21 | add tar files
+43ffec3b | Michael Son | 2025-03-19 | update dockerfile and add plugins
+22984dbf | Florian Tolk | 2025-03-18 | Merge branch 'plugin-cleanup' into 'master'
+839d4508 | Florian Tolk | 2025-03-18 | Fixed missing forweard slash in line 32
+72ae096b | Florian Tolk | 2025-03-18 | Reverted back to COPY
+caf948b4 | Florian Tolk | 2025-03-18 | swapped COPY to ADD for plug-ins
+cf901580 | Florian Tolk | 2025-03-18 | Cleaned up plugin install process and added the social block
+048ca28f | Florian Tolk | 2025-03-18 | cleaned up Dockerfile Formatting
+7e4c4f8b | zach | 2025-02-20 | fixed pipeline config to exclude xml
+9dc86638 | zach | 2025-02-20 | added test exclusion
+aea83cf5 | zach | 2025-02-20 | excluding cypress test
+629f1419 | zach | 2025-02-19 | hopefully last tweak
+1b277406 | zach | 2025-02-19 | more test tweaks
+2300cb97 | zach | 2025-02-19 | bug fixes for e2e test
+e457f4ee | zach | 2025-02-19 | test tweaks
+860a5615 | zach | 2025-02-19 | removed test step
+7bf12932 | zach | 2025-02-18 | Modfified checks
+0e637563 | zach | 2025-02-18 | fixed missing login
+47c4ff96 | zach | 2025-02-18 | revert
+3ad2cbb7 | zach | 2025-02-18 | More Test Fixes
+935aca5e | zach | 2025-02-14 | changes to course test
+c64c21e9 | zach | 2025-02-13 | re inserted exception, changed course create validation
+bbfdc7bb | zach | 2025-02-13 | removed ignore errors added timing
+f456036c | zach | 2025-02-13 | changed settings
+a7e96867 | zach | 2025-02-13 | Edits to ensure reliability
+5b8a009f | zach | 2025-02-13 | trying the button agian
+eaba5759 | zach | 2025-02-13 | trying to fix the btn agian
+dc97b3a0 | zach | 2025-02-13 | added wait
+60762c33 | zach | 2025-02-12 | fixed course name
+09bc4e00 | zach | 2025-02-12 | changed a single button target
+90f5ba5b | Florian Tolk | 2025-01-28 | Updated adapatble with new root directory
+b316118b | Florian Tolk | 2025-01-28 | Fixed missing folder
+9af44c5a | Florian Tolk | 2025-01-28 | Updated adaptable theme
+d6cfd581 | Florian Tolk | 2025-01-27 | Lowered layer count for Dockerfile
+50f0aec3 | Florian Tolk | 2025-01-27 | Updated Plugins
+0a2b57d4 | Florian Tolk | 2024-12-26 | updated Test token to correct issuer
+d2ef7de3 | Florian Tolk | 2024-12-26 | removed outdated plugin
+faa82436 | Florian Tolk | 2024-12-24 | Changed composer docs
+66247fe6 | Florian Tolk | 2024-12-24 | Removed breaking dependency
+a7e4e0dd | Florian Tolk | 2024-12-24 | added library to composer.json
+31d0e024 | Florian Tolk | 2024-12-24 | removed key
+bd8e2cd4 | Florian Tolk | 2024-12-24 | lowered php version
+feef4eba | Florian Tolk | 2024-12-24 | updated PHP version
+3ea9eb38 | Florian Tolk | 2024-12-23 | Added logstore and cmi5 plugins
+91740baf | meganb | 2024-12-22 | Fixed issue where piece was missing from path
+9043faed | meganb | 2024-12-22 | Updated dockerfile and added tgz folders
+e0ee36a0 | meganb | 2024-12-22 | test
+81f560ea | Florian Tolk | 2024-11-15 | updated to latest version of custum certificate
+1e88b1ce | Florian Tolk | 2024-11-04 | updated Moodle to patch breaking changes for 4.5 update
+487cac39 | Florian Tolk | 2024-10-29 | Rolled back breaking change
+51ff0a6f | James Tobin | 2024-10-25 | Update moodle to 4.5.0
+36d1a569 | Florian Tolk | 2024-10-18 | Temporarily rolling back updates
+ff09a427 | Simeranjeet Sandhu | 2024-10-18 | Moodled upgraded to 4.5.0
+20f261f1 | Florian Tolk | 2024-10-17 | fixed syntax for role check
+0355df02 | Florian Tolk | 2024-10-17 | Updated jwt plug in
+24223c5f | Florian Tolk | 2024-10-12 | Merge branch 'plugins' into 'master'
+1efe1dc9 | Florian Tolk | 2024-10-12 | Added learningstack plugins
+16657095 | Simeranjeet Sandhu | 2024-10-10 | cypress: security.cy
+40b3fd2f | Simeranjeet Sandhu | 2024-10-09 | cypress: securityLogs.cy
+c20d3161 | Simeranjeet Sandhu | 2024-10-09 | cypress: securityLogs.cy
+ba780ce4 | Simeranjeet Sandhu | 2024-10-09 | Removing basic user test
+f2820274 | Simeranjeet Sandhu | 2024-10-09 | cypress: student.cy
+0bc9c206 | Simeranjeet Sandhu | 2024-10-09 | cypress: student.cy - fixing syntax error
+8a722191 | Simeranjeet Sandhu | 2024-10-09 | cypress: student.cy
+bcd935ed | Simeranjeet Sandhu | 2024-10-08 | cypress: student.cy - continued
+5ddc3b7b | Simeranjeet Sandhu | 2024-10-08 | cypress: studeny.cy - adding addtional tests
+6acfe358 | Simeranjeet Sandhu | 2024-10-08 | cypress: student.cy - continued
+8603c893 | Simeranjeet Sandhu | 2024-10-08 | cypress: student.cy
+66336a5d | Simeranjeet Sandhu | 2024-10-08 | Cypress: adding retries to tests in course.cy/xmlUpload.cy
+727fb1fa | Simeranjeet Sandhu | 2024-10-08 | cypress: course.cy - adding before/after wait periods for tests
+bbb0f244 | Simeranjeet Sandhu | 2024-10-08 | cypress: adding beforeEach in tests
+79330009 | Simeranjeet Sandhu | 2024-10-08 | cypress: xmlUpload.cy
+8bb2f0f0 | Simeranjeet Sandhu | 2024-10-08 | cypress: adding wait period after each test
+1225e5e0 | Simeranjeet Sandhu | 2024-10-08 | adding cy.intercept() to uploadxml
+6984a795 | Simeranjeet Sandhu | 2024-10-08 | Adding cy.wait(1000) to cypress
+0dc1ac78 | Simeranjeet Sandhu | 2024-10-08 | cypress: uploadxml.cy
+9049cb82 | Simeranjeet Sandhu | 2024-10-08 | cypress: uploadxml.cy
+9e23c028 | Simeranjeet Sandhu | 2024-10-08 | cypress: personalinfo.cy - adding basic test to debug
+b5902cca | Simeranjeet Sandhu | 2024-10-07 | Adding pageLoadTimeout
+cdaa9021 | Simeranjeet Sandhu | 2024-10-07 | cypress: debugging securitylogs
+dd114fe4 | Simeranjeet Sandhu | 2024-10-07 | cypress: securitylogs
+ceb9fcbe | Simeranjeet Sandhu | 2024-10-07 | cypress: xmlupload - fixed file path
+20baae94 | Simeranjeet Sandhu | 2024-10-07 | cypress: xmlUpload.cy
+cd6db68f | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy
+4adbd6c2 | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy
+d404cd7b | Simeranjeet Sandhu | 2024-10-07 | cypress: securitylogs.cy
+c2c4b77c | Simeranjeet Sandhu | 2024-10-07 | cypress: student.xy
+54ee8fa7 | Simeranjeet Sandhu | 2024-10-07 | cypress: securitylogs.cy
+e284fcc2 | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy
+6d01e92c | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy - enrolling basic user
+4607d867 | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy - fixing text truncate
+a389ca7e | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy
+554d3400 | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy - updated course click
+2f922d14 | Simeranjeet Sandhu | 2024-10-07 | cypress: student.cy
+d24c45e4 | Simeranjeet Sandhu | 2024-10-07 | cypress: commenting out basic user tests
+215f1236 | Simeranjeet Sandhu | 2024-10-07 | cypress: Privilege.cy - commenting out basic tests
+e9974d58 | Simeranjeet Sandhu | 2024-10-04 | cypress: Privilege - updating login path for base user
+caacbfca | Simeranjeet Sandhu | 2024-10-04 | cypress: updating cy.visit path for basic user
+2af68023 | Simeranjeet Sandhu | 2024-10-04 | cypress: Privilege - basicuser
+67a6af81 | Simeranjeet Sandhu | 2024-10-04 | cypress: Fixing syntax error in pipelineconfig
+0cd3bf5e | Simeranjeet Sandhu | 2024-10-04 | cypress: Updated pipeline config
+ce5c84a7 | Simeranjeet Sandhu | 2024-10-04 | Revert config.php
+3e5e7fc6 | Simeranjeet Sandhu | 2024-10-04 | cypress: Privilege.cy - test fixing
+91ba28de | Simeranjeet Sandhu | 2024-10-04 | cypress: Fixing Personalinfo.cy/adding student.cy
+530ae054 | Simeranjeet Sandhu | 2024-10-04 | Fixed specPattern in pipelineconfig
+955ac95b | Simeranjeet Sandhu | 2024-10-04 | Updated pipelineconfig
+a899fb3b | Simeranjeet Sandhu | 2024-10-04 | cypress: Personalinfo tests
+76ad27e6 | Simeranjeet Sandhu | 2024-10-04 | cypress: Privilege.cy - debugging test2
+b8754231 | Simeranjeet Sandhu | 2024-10-04 | cypress: fixing Privilege.cy
+05119c1f | Simeranjeet Sandhu | 2024-10-03 | cypress: Privilege.cy adding tests
+cbed2a70 | Simeranjeet Sandhu | 2024-10-03 | cypress: Privilege.xy removing tests
+cc49ca3e | Simeranjeet Sandhu | 2024-10-03 | cypress: Privilege.cy
+f0a82194 | Simeranjeet Sandhu | 2024-10-03 | cypress: Personalinfo.cy
+d437d45c | Simeranjeet Sandhu | 2024-10-03 | cypress: Privilege.cy
+dd3906be | Simeranjeet Sandhu | 2024-10-03 | cypress: SecurityLogs.cy
+f8891ec0 | Simeranjeet Sandhu | 2024-10-03 | cypress: SecurityLogs.cy
+ed732110 | Simeranjeet Sandhu | 2024-10-03 | cypress: SecurityLogs.cy
+9bddf19c | Simeranjeet Sandhu | 2024-10-03 | cypress: securityLogs.cy tests
+52bb81a0 | Simeranjeet Sandhu | 2024-10-03 | cypress: Fixing dataAccess.cy
+be5a40b2 | Simeranjeet Sandhu | 2024-10-03 | cypress: Adding 3nd test in dataAccess.cy
+5717f1a7 | Simeranjeet Sandhu | 2024-10-03 | cypress: fixing dataAccess.cy
+3d662a06 | Simeranjeet Sandhu | 2024-10-03 | cypress: dataAccess.cy - debugging
+b2b92c28 | Simeranjeet Sandhu | 2024-10-03 | Fixing syntax error in dataAccess cypress test
+18cff90b | Simeranjeet Sandhu | 2024-10-03 | cypress: dataaccess - updating basic user test
+64011c05 | Simeranjeet Sandhu | 2024-10-03 | cypress: dataaccess tests
+b3437d6e | Simeranjeet Sandhu | 2024-10-03 | cypress: adding dataAccess tests
+9cbdd97e | Simeranjeet Sandhu | 2024-10-03 | cypress: adding adminUI tests
+922c621f | Simeranjeet Sandhu | 2024-10-03 | cypress: Updated test order in pipeline config
+6d983462 | Simeranjeet Sandhu | 2024-10-03 | cypress: Fixing privilege tests
+d046eba5 | Simeranjeet Sandhu | 2024-10-02 | cypress: personalinfo testing basic user
+e64aa07a | Simeranjeet Sandhu | 2024-10-02 | cypress: updating personalinfo/privilege tests
+7dc38f78 | Simeranjeet Sandhu | 2024-10-02 | cypress: personalinfo: 2nd test updated to basic
+306e87c6 | Simeranjeet Sandhu | 2024-10-02 | cypress: debugging personalinfo tests
+aa9a69c6 | Simeranjeet Sandhu | 2024-10-02 | cypress: personalinfo tests
+8e47d137 | Simeranjeet Sandhu | 2024-10-02 | cypress: securitylogs
+32f9e805 | Simeranjeet Sandhu | 2024-10-02 | cypress: fixing personalinfo tests - continued
+0e1d8fd8 | Simeranjeet Sandhu | 2024-10-02 | cypress: personalinfo continued
+e0fc6dfb | Simeranjeet Sandhu | 2024-10-02 | cypress: testing personalinfo
+0c32c0ee | Simeranjeet Sandhu | 2024-10-02 | cypress tests continued
+38ac6eea | Simeranjeet Sandhu | 2024-10-02 | Cypress tests
+57d06e40 | Simeranjeet Sandhu | 2024-10-02 | cypress: Fixed privileges tests
+66583089 | Simeranjeet Sandhu | 2024-10-02 | cypress: Fixing privilege tests
+0c3c9fee | Simeranjeet Sandhu | 2024-10-02 | cypress: Fixing general/privilege tests
+f2344470 | Simeranjeet Sandhu | 2024-10-02 | cypress: courses- adding last test
+e7e6c5b9 | Simeranjeet Sandhu | 2024-10-01 | cypress: Fixing course management texts
+88f94d04 | Simeranjeet Sandhu | 2024-10-01 | cypress: Fixing courses tests/removed others temp
+4879647e | Simeranjeet Sandhu | 2024-10-01 | cypress: course quiz creation
+c160a35d | Simeranjeet Sandhu | 2024-10-01 | cypress: disabling course deletion
+3c903431 | Simeranjeet Sandhu | 2024-10-01 | cypress: course - create quiz
+66f6452e | Simeranjeet Sandhu | 2024-10-01 | cypress: course-updating create quiz
+a0a414a3 | Simeranjeet Sandhu | 2024-10-01 | cypress: enabling jwt in course quiz
+c50c7592 | Simeranjeet Sandhu | 2024-10-01 | Cypress: updating course.cy
+07e4660c | Simeranjeet Sandhu | 2024-10-01 | Disabling all cypress tests besides courses
+29a23a71 | Simeranjeet Sandhu | 2024-10-01 | Debugging course cypress
+eac837b9 | Simeranjeet Sandhu | 2024-10-01 | cypress: courses - testing with cy.contains
+6324ec8a | Simeranjeet Sandhu | 2024-10-01 | cypress: courses debug
+0e54fefe | Simeranjeet Sandhu | 2024-10-01 | Cypress: courses-adding longer timeout/disabling failed tests to debug
+dae25929 | Simeranjeet Sandhu | 2024-10-01 | cypress: enabling video
+45c5dbda | Simeranjeet Sandhu | 2024-10-01 | Cypress tests: courses
+8d225079 | Simeranjeet Sandhu | 2024-09-25 | Fixing cypress tests - dataAccess.cy
+7960eeee | Simeranjeet Sandhu | 2024-09-11 | Merge branch 'moodle-update' into 'master'
+c08deb3e | Simeranjeet Sandhu | 2024-09-11 | testToken: fixed synxtax error in cypress
+801e982f | Simeranjeet Sandhu | 2024-09-11 | Merge branch 'moodle-update' into 'master'
+20912a19 | Simeranjeet Sandhu | 2024-09-10 | Added new issuer in cypress
+36d6f397 | Simeranjeet Sandhu | 2024-09-10 | Merge branch 'moodle-update' into 'master'
+c0cceaa3 | Simeranjeet Sandhu | 2024-09-10 | moodle base image updated to 4.4.3
+5d884a32 | Michael Son | 2024-07-20 | Merge branch 'retrigger-pipeline' into 'master'
+9427d20d | Michael Son | 2024-07-20 | retrigger pipeline
+2df91a66 | Simeranjeet Sandhu | 2024-07-17 | Merge branch 'phplint-version' into 'master'
+a898495c | ssandhu | 2024-07-17 | Trufflehog finding removed
+215bb98b | ssandhu | 2024-07-17 | Fixing cypress tests
+ed2fa2d7 | Simeranjeet Sandhu | 2024-07-17 | Merge branch 'phplint-version' into 'master'
+28506247 | ssandhu | 2024-07-17 | composer.json regenerated after phplint upgrade
+a17947c8 | ssandhu | 2024-07-16 | Updated phplint to version 9.0
+314802de | Florian Tolk | 2024-07-15 | added a new directory
+84ddabd2 | ssandhu | 2024-06-26 | Updated base image to moodle 4.4.1
+2ee07641 | Florian Tolk | 2024-06-12 | disabled email completely
+f08fa186 | Florian Tolk | 2024-06-10 | added scheduler plugin
+2001c438 | Florian Tolk | 2024-06-08 | Added multiple edwiser plugins
+dc60c193 | Simeranjeet Sandhu | 2024-05-31 | Merge branch 'plugin-update' into 'master'
+1adac3f5 | Simeranjeet Sandhu | 2024-05-31 | created dir for both plugins
+3c327dbf | Simeranjeet Sandhu | 2024-05-31 | Fixed tar files for plugins
+d86d4441 | Simeranjeet Sandhu | 2024-05-31 | Adding local learning plugin w/ deps
+7e49fd69 | Simeranjeet Sandhu | 2024-05-28 | Merge branch 'moodle-update' into 'master'
+616d6735 | Simeranjeet Sandhu | 2024-05-28 | PHP version updated in base
+345cae8e | Florian Tolk | 2024-04-05 | fixed cypress tests
+be25253f | Florian Tolk | 2024-03-04 | added 2 new plugins
+38e87c84 | Florian Tolk | 2024-02-28 | fixed package.json
+8f630883 | Florian Tolk | 2024-02-22 | added a new plugin
+bec3298f | Florian Tolk | 2024-02-13 | Modified test to allow bad requests to fail
+026256e7 | Florian Tolk | 2024-02-12 | added additional tests
+5a9edf99 | Florian Tolk | 2024-02-12 | updated tests to use correct URL along with additional minor fixes
+7cb2a6a3 | Florian Tolk | 2024-02-12 | changed test issuer
+47ef6f03 | Florian Tolk | 2024-02-09 | Changed issuer
+3a1d6590 | Florian Tolk | 2024-02-09 | Updated test JWT
+2f943bb6 | Florian Tolk | 2024-02-08 | forcing rebuild
+b19d6e9f | Florian Tolk | 2024-02-07 | Merge branch 'additional_testing' into 'master'
+7288e8f3 | Florian Tolk | 2024-02-07 | edited test
+6d36c7d0 | Florian Tolk | 2024-02-07 | Merge branch 'additional_testing' into 'master'
+02592769 | Florian Tolk | 2024-02-07 | Additional testing
+dde6ce54 | Trey | 2024-01-30 | updating jwt to 0.15
+9585468c | Trey | 2024-01-30 | updating jwt plugin to 0.14
+790dfbc4 | Trey | 2024-01-29 | updating moodle jwt plugin to 0.13
+6cbfeb35 | Trey | 2024-01-25 | updating jwt plugin to 0.12
+06c6acca | Florian Tolk | 2024-01-22 | Merge branch 'renovate/configure' into 'master'
+69151473 | Florian Tolk | 2024-01-05 | updated to newest version
+21ca7200 | Florian Tolk | 2024-01-02 | Added additional tests. New tests have not been added to pipeline config as we are waiting on another ticket.
+896e953f | Trey Hayden | 2024-01-02 | Merge branch 'mdo/test' into 'master'
+a57de432 | Jon Smith | 2023-12-26 | P1MDOHD-19633: set cypress base url via environment variable
+1b753832 | Trey Hayden | 2023-12-21 | Adding cypress.json file
+ac9aee38 | Florian Tolk | 2023-12-21 | Reverted to older configuration
+7ae2c859 | Florian Tolk | 2023-12-21 | Fixed URL
+f864ceee | Florian Tolk | 2023-12-21 | Set baseURL to localhost
+4f841548 | Florian Tolk | 2023-12-21 | set baseURL from variable in config file vs from command line
+e4002ac4 | Florian Tolk | 2023-12-21 | Removed Comma
+d179a3d3 | Florian Tolk | 2023-12-21 | Fixed syntax
+9be32af9 | Florian Tolk | 2023-12-21 | Changed package.json
+0fb3fc86 | Florian Tolk | 2023-12-21 | Changed filepath
+06de905f | Florian Tolk | 2023-12-21 | Rolled out new version of Moodle
+645b0788 | Florian Tolk | 2023-12-21 | Testing other variable
+33478211 | Florian Tolk | 2023-12-20 | changed syntax again
+72cd4c77 | Florian Tolk | 2023-12-20 | Change syntax for cypress config file
+cbe1e31c | Florian Tolk | 2023-12-20 | Updated cypress config
+818ebcdb | Florian Tolk | 2023-12-20 | updated cypress config
+0010e95e | Florian Tolk | 2023-12-20 | Updated pipeline Config
+ab714748 | Florian Tolk | 2023-12-14 | Fixed bad plugin addition
+447500d4 | Florian Tolk | 2023-12-14 | Added a new plugin
+0de592e5 | Trey Hayden | 2023-11-09 | Merge branch 'jwt-0.9-update' into 'master'
+5b149078 | Trey | 2023-11-09 | updating plugin for optional properties
+f6af8c22 | Trey | 2023-11-09 | updating to JWT plugin 0.9
+30007860 | Florian Tolk | 2023-11-02 | fixed config
+fa24f60e | Florian Tolk | 2023-11-02 | updated some plugins to latest version
+d8502493 | Florian Tolk | 2023-10-18 | Fixed missing plugin
+0fc472e0 | Florian Tolk | 2023-10-18 | Removed some packages and updated to latest version of Moodle
+f5f8252a | Florian Tolk | 2023-10-11 | forcing image rebuild
+1a34fd27 | Florian Tolk | 2023-10-04 | forcing a rebuild
+584c6a3c | Florian Tolk | 2023-10-04 | Added a plug-in so one staging server stops crashing
+ff9abfe6 | Florian Tolk | 2023-10-04 | added plugin just to force rebuild
+445050e1 | Florian Tolk | 2023-10-02 | USed wrong comment syntax
+50df7f0d | Florian Tolk | 2023-10-02 | Rolled back configuration change
+6bda8c32 | Florian Tolk | 2023-09-28 | disabled plugin installation
+8915341c | Florian Tolk | 2023-09-28 | Removed ls call
+dcf49fec | Florian Tolk | 2023-09-28 | added a new command to force a rebuild
+fbaa67ba | Florian Tolk | 2023-09-27 | Added some themes
+4e48262c | Florian Tolk | 2023-08-31 | fixed edwiser plugin packaging
+db823f08 | Florian Tolk | 2023-08-25 | Added edwiser plugin
+de9c3323 | Florian Tolk | 2023-08-09 | added the questionnaire plugin
+bb847653 | Florian Tolk | 2023-08-02 | Update file Dockerfile
+b570f72e | Florian Tolk | 2023-08-02 | Update file Dockerfile
+b2b97102 | Florian Tolk | 2023-07-13 | added benchmark plugin
+01f37e25 | Trey Hayden | 2023-06-22 | Merge branch 'jwt-0.8-update' into 'master'
+4e59b63c | Trey | 2023-06-22 | updating to 0.8 jwt plugin
+8e00716b | Trey Hayden | 2023-06-21 | Merge branch 'jwt-0.7-update' into 'master'
+4aa23336 | Trey | 2023-06-21 | updating jwt plugin version
+df104620 | Florian Tolk | 2023-05-31 | updated db username
+9d86cde5 | Florian Tolk | 2023-05-31 | updated db password
+19b678d5 | Florian Tolk | 2023-05-09 | updated to include fullscreen plugin
+029faade | Florian Tolk | 2023-04-28 | updated e2e testing
+3e8fdae7 | Florian Tolk | 2023-04-27 | Merge branch 'sendfile-update' into 'master'
+1f1bc253 | Trey | 2023-04-27 | attempting x-accel config
+072f8ee2 | Renovate Bot | 2023-04-03 | renovate: add renovate.json
+a1e35320 | Florian Tolk | 2023-04-03 | Now flex sections should have been re added.
+e20f4a9c | Florian Tolk | 2023-04-03 | re-added flex sections
+cfebcdf3 | Trey Hayden | 2023-03-24 | Merge branch 'automaticModules' into 'master'
+dec5fea0 | Trey | 2023-03-24 | updating moodle image
+32b8e8c2 | Florian Tolk | 2023-03-23 | added multiselect plugin
+387d6c79 | Florian Tolk | 2023-03-23 | added gchat plugin
+f55b200b | Trey Hayden | 2023-03-21 | Adding error log to stdout.
+83003645 | Trey Hayden | 2023-03-16 | Merge branch 'automaticModules' into 'master'
+b661eb7a | Trey | 2023-03-16 | adding path to dockerfile
+27c105ab | Trey Hayden | 2023-03-16 | Merge branch 'automaticModules' into 'master'
+85cb0f7e | Trey | 2023-03-16 | Removing redundant path creation
+9a55c127 | Trey Hayden | 2023-03-16 | Merge branch 'automaticModules' into 'master'
+60612019 | Trey | 2023-03-16 | adding path for course format plugins
+71a05b70 | Trey Hayden | 2023-03-16 | Merge branch 'automaticModules' into 'master'
+7454cec5 | Trey | 2023-03-16 | Merge branch 'master' into automaticModules
+26a46e34 | Trey | 2023-03-16 | Merge branch 'master' into automaticModules
+6653c17f | Trey | 2023-03-16 | renaming target path
+41bc2d42 | Trey | 2023-03-16 | adding flex sections
+7c73cd20 | Florian Tolk | 2023-03-03 | removed old mass enroll from dockerfile (kept zip in case we need to restore it)
+eaaf19c6 | Florian Tolk | 2023-03-03 | changed mass enroll plugin
+7163f152 | Florian Tolk | 2023-02-28 | Merge branch 'master' of https://code.il2.dso.mil/adl-ousd/moodle/moodle
+10feacd8 | Trey Hayden | 2023-02-28 | Merge branch 'automaticModules' into 'master'
+b776e5b7 | Trey | 2023-02-28 | updating jwt plugin
+2b758079 | Trey Hayden | 2023-02-27 | Merge branch 'automaticModules' into 'master'
+58b02ed6 | Trey Hayden | 2023-02-27 | Update Dockerfile
+d6d6728c | Florian Tolk | 2023-02-27 | Merge branch 'automaticModules' into 'master'
+92d59d53 | Florian Tolk | 2023-02-27 | Added new JWT plugin
+011c0234 | Florian Tolk | 2023-02-23 | Merge branch 'automaticModules' into 'master'
+c2925f4f | Florian Tolk | 2023-02-23 | Testing moodle configuration change
+1d210b95 | Florian Tolk | 2023-02-23 | Merge branch 'automaticModules' into 'master'
+cc871149 | Florian Tolk | 2023-02-23 | added the jwt plugin
+f516cfc9 | Florian Tolk | 2023-02-22 | Merge branch 'nginx-auth-inclusion' into 'master'
+1a4f08d8 | Trey Hayden | 2023-02-22 | Update nginx.conf
+6967efcf | Florian Tolk | 2023-02-21 | Merge branch 'automaticModules' into 'master'
+6bc29480 | Florian Tolk | 2023-02-21 | updated db user
+e2c1f0f3 | Florian Tolk | 2023-02-21 | Merge branch 'automaticModules' into 'master'
+f73fb2a4 | Florian Tolk | 2023-02-21 | changed to use a different user
+d842f5fc | Florian Tolk | 2023-02-13 | Merge branch 'automaticModules' into 'master'
+7a847d6b | Florian Tolk | 2023-02-13 | Auto installing en_us language pack
+641939b9 | Florian Tolk | 2023-02-10 | Merge branch 'automaticModules' into 'master'
+38fcd715 | Florian Tolk | 2023-02-10 | Updated README instructions to include adding modules
+4bc5797d | Florian Tolk | 2023-02-09 | all listed modules should now automatically be installed during the build phase
+4807941c | Florian Tolk | 2023-02-09 | Will automatically install 3 new plugins
+014aefe5 | Matt Rajkowski | 2023-02-07 | Plug-in used in staging
+af83b4e2 | Matt Rajkowski | 2023-01-31 | Language pack and plug-in to install
+463e32de | Matt Rajkowski | 2023-01-31 | Downgrade to Cypress 7.5
+fe8f0742 | Matt Rajkowski | 2023-01-31 | Downgrade to 7.5 to match environment
+b669cc56 | Matt Rajkowski | 2023-01-31 | Revert baseUrl to use env variable
+ec62c201 | Matt Rajkowski | 2023-01-31 | test for the Moodle primary navigation
+78c40271 | Florian Tolk | 2023-01-31 | hard-coded endpoint
+94fd41ec | Matt Rajkowski | 2023-01-31 | Merge branch 'master' of https://code.il2.dso.mil/adl-ousd/moodle/moodle
+4bf3e9eb | Matt Rajkowski | 2023-01-31 | Reduced dependencies
+3d700763 | Florian Tolk | 2023-01-31 | removed lockfile
+11f3fbd4 | Matt Rajkowski | 2023-01-31 | Adds Cypress E2E testing
+aa5760b9 | ftolk | 2023-01-30 | added a package.json to pass tests
+6585a356 | ftolk | 2023-01-27 | removed php config
+4a08aa71 | Matt Rajkowski | 2023-01-27 | Updated to remove chmod failing the build
+6a84d922 | Matt Rajkowski | 2023-01-27 | Sample nginx file
+455547d1 | Matt Rajkowski | 2023-01-27 | Updates for PHP to allow larger uploads
+b24d4d64 | ftolk | 2023-01-26 | removed trailing `/` in wwwroot
+f0707f92 | ftolk | 2023-01-26 | removed reverse proxy
+40721694 | ftolk | 2023-01-26 | updated wwwroot to use HTTP_HOST
+bcf96f5a | ftolk | 2023-01-26 | added variable name back to config file
+d0026758 | ftolk | 2023-01-25 | Reverted to closest to working version
+1753c4bd | ftolk | 2023-01-25 | removed wwwroot completely to see if that made proxying possible
+f01470af | ftolk | 2023-01-25 | setting wwwroot as a variable again
+f2734fa8 | ftolk | 2023-01-25 | hardcoding wwwroot to test proxy issues
+43c29bb5 | ftolk | 2023-01-25 | testing nginx config
+954ce417 | ftolk | 2023-01-25 | Updated test endpoint
+c07d7231 | ftolk | 2023-01-25 | added a temp testing endpoint
+496dc3cf | ftolk | 2023-01-25 | updated proxy settings
+e2a97363 | ftolk | 2023-01-25 | added forwarding arguments to "/" location
+3ac3ff02 | ftolk | 2023-01-24 | changed nginx configuration
+4747e71f | ftolk | 2023-01-24 | Added ssl proxy back
+31f06fcf | ftolk | 2023-01-24 | removed proxySSL
+0ae1119a | ftolk | 2023-01-24 | Configured Moodle to use a reverse proxy to both serve and verigy SSL
+3df670ad | ftolk | 2023-01-24 | reverted wwwroot variable default to test if new ENV variables are now being read
+ba635e03 | ftolk | 2023-01-24 | changed default host to test other environmental variables
+12335c0d | Matt Rajkowski | 2023-01-18 | Updated Moodle image to 4.1.1
+2a12a1ae | ftolk | 2023-01-12 | moved configuration file as it does not have testable code
+3ff633a7 | Matt Rajkowski | 2023-01-11 | Merge branch 'AutoStagingPatch' into 'master'
+32e84927 | ftolk | 2023-01-09 | removed files with forbidden phrases
+fd6c52be | ftolk | 2023-01-05 | Updated to use correct env variable names
+33e2b479 | ftolk | 2023-01-05 | Added default variables and updated README
+33d9e461 | ftolk | 2023-01-05 | Updated moodle to read environemntal variables when starting up and connecting to database.
+fca70db2 | Matt Rajkowski | 2022-09-20 | Added recommended plug-ins
+dfe2d902 | Matt Rajkowski | 2022-09-14 | Updated Moodle to v4.0.4
+aa9d3d9c | Matt Rajkowski | 2022-09-09 | Updated for pipeline
+26a6e5a8 | Matt Rajkowski | 2022-09-09 | Reconfigured with PHP 7.4.30
+1f2ca0f6 | Matt Rajkowski | 2022-09-09 | Removed unavailable extensions
+d02c9c20 | Matt Rajkowski | 2022-09-09 | Merge branch 'master' of https://code.il2.dso.mil/adl-ousd/moodle/moodle
+64eb5f5d | Matt Rajkowski | 2022-09-09 | Updated dependencies
+69709a25 | Daniel Cedano | 2022-09-09 | Update composer.json
+77ce8535 | Daniel Cedano | 2022-09-09 | Update composer.json
+1c472c0b | Matt Rajkowski | 2022-09-09 | Revert change, need to have pipeline updated
+282cb8e8 | Matt Rajkowski | 2022-09-09 | Added env properties for testing dev local
+d75aa721 | Matt Rajkowski | 2022-09-09 | Pipeline could not find file
+5c949902 | Matt Rajkowski | 2022-09-08 | Image uses PostgreSQL
+758ffe18 | Matt Rajkowski | 2022-08-31 | Upgrade to Moodle 4.0.3
+0624c992 | Matt Rajkowski | 2022-08-31 | Updated testing files
+48d4aac7 | adam.richards | 2022-06-13 | PBMD-0000 do something in the dockerfile
+a930300e | adam.richards | 2022-06-13 | PBMD-0000 do something in the dockerfile
+ee4b7aa8 | Matt Rajkowski | 2022-06-10 | Removed test content
+9bdbc1c6 | Matt Rajkowski | 2022-06-09 | Merge remote-tracking branch 'origin/master'
+683e40c4 | Matt Rajkowski | 2022-06-09 | Updated test content
+67385fb4 | Brett Ostwalt | 2022-06-08 | Update Dockerfile
+2bad0e7d | Matt Rajkowski | 2022-06-08 | Ignore vendor directory
+527600d5 | Matt Rajkowski | 2022-06-06 | Reference file updated for postgresql
+dd554374 | Matt Rajkowski | 2022-06-06 | Created with php 7.4 and composer 2.3.7
+5b42d431 | Matt Rajkowski | 2022-06-06 | Removed generated files
+6a6c03a5 | Matt Rajkowski | 2022-06-03 | Version changes
+08a4f6bd | Matt Rajkowski | 2022-06-03 | Changed linter
+0c481430 | Matt Rajkowski | 2022-06-03 | Composer lock file
+052ae8df | Matt Rajkowski | 2022-06-03 | Composer vendor dependencies
+3adb9816 | Matt Rajkowski | 2022-06-03 | Unit tests and coverage
+20d1905b | Matt Rajkowski | 2022-06-01 | Not needed, dockerfile uses iron bank image
+4a26f52a | Matt Rajkowski | 2022-05-31 | Revert "Switch Moodle image to ironbank/opensource/moodle:4.0.1"
+0367cd1d | Matt Rajkowski | 2022-05-31 | Switch Moodle image to ironbank/opensource/moodle:4.0.1
+a0872315 | Matt Rajkowski | 2022-05-31 | Switch Moodle image to ironbank/opensource/moodle:4.0.1
+32d66c5d | Matt Rajkowski | 2022-05-31 | Switch Moodle image to ironbank/opensource/moodle:4.0.1
+da18010c | Matt Rajkowski | 2022-05-09 | Updated tests for mariadb
+3f80a6da | Matt Rajkowski | 2022-05-09 | Added required config for testing
+964f230d | Matt Rajkowski | 2022-05-07 | Updated gitignore for unit tests
+d42dfe84 | Matt Rajkowski | 2022-05-07 | Change path
+d578aa33 | Matt Rajkowski | 2022-05-06 | Add test:unit
+0d694b1d | Matt Rajkowski | 2022-05-04 | Sets USER 1001
+a2d81656 | Matt Rajkowski | 2022-05-03 | Added xdebug and coverage-text argument
+1b5e2ebb | Matt Rajkowski | 2022-05-03 | Added instructions for running tests
+5336e56d | Matt Rajkowski | 2022-05-03 | Removed these test containers, the tests are in the src directory
+35497488 | Matt Rajkowski | 2022-04-29 | behat, phpunit tests
+69e3e2c0 | Matt Rajkowski | 2022-04-29 | Reconciling submodule
+7d926a24 | Matt Rajkowski | 2022-04-29 | Renamed test to tests
+b7eb178d | Matt Rajkowski | 2022-04-29 | Delete .gitlab-ci.yml
+60081f13 | Matt Rajkowski | 2022-04-28 | Update .gitlab-ci.yml file
+0a997a75 | Matt Rajkowski | 2022-04-27 | The envionment and tests for Moodle src
+62b9149a | Matt Rajkowski | 2022-04-26 | Removed files based on different image
+4976af65 | Matt Rajkowski | 2022-04-26 | Updated Dockerfile to use extracted source
+49e10a6c | Matt Rajkowski | 2022-04-26 | Extracted Moodle source
+22b6e97c | Matt Rajkowski | 2022-04-26 | Base image has required PHP mysqli enabled
+d2ea4ba0 | Matt Rajkowski | 2022-04-20 | Example updated with nginx
+8e86d9e1 | Matt Rajkowski | 2022-04-20 | Specifies image tag
+bfc34de2 | Matt Rajkowski | 2022-04-20 | Updated to Moodle 4.0
+1f27f795 | Matt Rajkowski | 2022-04-19 | Reset Dockerfile to use PHP74 image
+28f82df7 | Matt Rajkowski | 2022-04-18 | Updated content
+14c25b70 | Matt Rajkowski | 2022-03-24 | Dockerfile which uses dnf install instead of compiling everything from source -- the result is a stable application; would like to work backwards from the stable dnf install to source builds
+1766a338 | Matt Rajkowski | 2022-03-22 | Updated to latest release version which addresses security and bugs
+89ec5c81 | Matt Rajkowski | 2022-03-18 | Removed certbot and python dependency
+a3747b7b | Matt Rajkowski | 2022-03-09 | Removed ARGS
+ecd7e6bf | Matt Rajkowski | 2022-03-08 | Updated readme content
+378cd0a6 | Matt Rajkowski | 2022-03-08 | Updated readme content
+444ea4fd | Matt Rajkowski | 2022-03-08 | Updated readme content
+acc900ca | Matt Rajkowski | 2022-03-08 | Updated environment names so other databases can be used
+50b77be9 | Matt Rajkowski | 2022-03-07 | Added required DOCKER_BUILDKIT setting
+72897c4a | Matt Rajkowski | 2022-03-07 | Removed commented lines
+4336edb0 | Matt Rajkowski | 2022-03-07 | Added necessary permissions for apache so Moodle configuration can be created
+13b65bc7 | Matt Rajkowski | 2022-03-07 | Added reference to Moodle
+73b72382 | Matt Rajkowski | 2022-03-07 | Updated README content
+a2d6a235 | Matt Rajkowski | 2022-03-07 | Initial commit

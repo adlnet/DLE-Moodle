@@ -1,0 +1,5 @@
+{
+  "baseUrl": "http://localhost",
+  "video": false,
+  "ignoreTestFiles": "cypress/e2e/Uploads/xmlUpload.cy.js"
+}

@@ -1,0 +1,26 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+   labels:
+      app: cmi5-player
+   name: cmi5-claim
+spec:
+   accessModes:
+      - "ReadWriteOnce"
+   resources:
+      requests:
+         storage: "1Gi"
+
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+   labels:
+      app: cmi5-player
+   name: cmi5-content-claim
+spec:
+   accessModes:
+      - "ReadWriteOnce"
+   resources:
+      requests:
+         storage: "1Gi"

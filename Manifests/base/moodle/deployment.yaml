@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: moodle
+spec:
+  revisionHistoryLimit: 1
+  strategy:
+    type: Recreate
+  replicas: 1
+  template:
+    spec:
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        fsGroup: 1001
+      imagePullSecrets:
+      - name: code-il2-pull-creds
+      containers:
+      - name: moodle
+        image: moodle/moodle
+        imagePullPolicy: Always
+        volumeMounts:
+        - name: shared-data
+          mountPath: /html_shared
+        - name: shared-moodledata
+          mountPath: /var/www/moodledata
+        envFrom:
+        - configMapRef:
+            name: app-name
+        env:
+          - name: MOODLE_HOST
+            value: https://moodle.staging.dso.mil
+          - name: HTTP_HOST
+            value: moodle.staging.dso.mil
+          - name: MOODLE_JWT_CHECK_ISSUER
+            value: "true"
+          - name: MOODLE_JWT_ISSUER
+            value: "https://login.dso.mil/auth/realms/baby-yoda"
+          - name: MOODLE_JWT_USE_EDIPI
+            value: "true"
+          - name: MOODLE_JWT_EDIPI_PROPERTY
+            value: "usercertificate"
+          - name: MOODLE_JWT_ASSIGN_RANDOM_PASSWORD
+            value: "true"
+          - name: MOODLE_JWT_ASSIGN_RANDOM_PASSWORD_PROPERTY_FIRST
+            value: "sub"
+          - name: MOODLE_JWT_ASSIGN_RANDOM_PASSWORD_PROPERTY_SECOND
+            value: "nonce"
+        resources:
+          limits:
+            memory: 8Gi
+            cpu: 2
+        command:
+          - /bin/bash
+          - -exc
+          - |
+            entrypoint php-fpm -F
+      - name: nginx
+        image: registry1.dso.mil/ironbank/opensource/nginx/nginx:1.26.2
+        imagePullPolicy: Always
+        resources:
+          limits:
+            memory: 6Gi
+            cpu: 2
+        volumeMounts:
+        - name: config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        - name: shared-data
+          mountPath: /var/www/html
+        - name: shared-moodledata
+          mountPath: /var/www/moodledata
+        # - name: cdn-pv-storage
+        #   mountPath: /usr/share/nginx/cdn
+        - name: cdn-config-mathjax
+          mountPath: /usr/share/nginx/cdn/mathjax/mathjax.js
+          subPath: mathjax.js
+
+      initContainers:
+      - name: moodle-data-init
+        image: moodle/moodle
+        command:
+          - /bin/bash
+          - -exc
+          - |
+            rsync /var/www/html/ /html_shared/ --recursive --progress -p
+        volumeMounts:
+        - name: shared-data
+          mountPath: /html_shared
+        - name: shared-moodledata
+          mountPath: /var/www/moodledata
+        securityContext:
+          runAsUser: 0
+
+      volumes:
+      - name: config
+        configMap:
+          name: nginx-conf
+      - name: cdn-config-mathjax
+        configMap:
+          name: nginx-cdn-mathjax-conf
+      - name: shared-data
+        persistentVolumeClaim:
+          claimName: shared-data-claim
+      - name: shared-moodledata
+        persistentVolumeClaim:
+          claimName: shared-moodledata-claim
+      # - name: cdn-pv-storage
+      #   persistentVolumeClaim:
+      #     claimName: cdn-pv-claim
+

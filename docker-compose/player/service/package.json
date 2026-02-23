@@ -1,0 +1,59 @@
+{
+  "name": "catapult-player-service",
+  "version": "1.0.0",
+  "description": "Web service implementing a cmi5 launching system to be integrated with an LMS",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adlnet/CATAPULT.git"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "mocha ./tests/**/*.spec.js"
+  },
+  "config": {
+    "port": "3398"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "./index.js",
+      "lib/",
+      "node_modules/"
+    ]
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@cmi5/requirements": "^1.0.0",
+    "@hapi/basic": "^6.0.0",
+    "@hapi/boom": "^9.1.3",
+    "@hapi/h2o2": "^9.1.0",
+    "@hapi/hapi": "^20.1.5",
+    "@hapi/hoek": "^9.2.0",
+    "@hapi/inert": "^6.0.3",
+    "@hapi/jwt": "^2.0.1",
+    "@hapi/vision": "^6.1.0",
+    "@hapi/wreck": "^17.1.0",
+    "axios": "^1.8.2",
+    "brace-expansion": "^1.1.12",
+    "form-data": "^4.0.4",
+    "hapi-swagger": "15.0.0",
+    "iri": "^1.3.1",
+    "iso8601-duration": "^2.1.2",
+    "joi": "^17.12.1",
+    "knex": "^3.1.0",
+    "knex-stringcase": "^1.4.5",
+    "libxmljs": "^0.19.8",
+    "make-dir": "^4.0.0",
+    "mysql": "^2.18.1",
+    "node-stream-zip": "^1.13.6",
+    "semver": "^7.5.2",
+    "tar": "^6.2.1",
+    "uuid": "^9.0.1",
+    "wait-port": "^0.2.9",
+    "xml-sanitizer": "^2.0.1"
+  },
+  "devDependencies": {
+    "chai": "^4",
+    "dotenv": "^16.4.5",
+    "mocha": "^10.4.0"
+  }
+}

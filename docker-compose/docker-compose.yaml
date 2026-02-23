@@ -1,0 +1,372 @@
+services:
+
+  nginx:
+    restart: always
+    container_name: docker_nginx
+    build: 
+      context: nginx
+      args:
+        HOSTNAME: "${HOSTNAME}"
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./nginx/letsencrypt:/usr/share/nginx/html
+      - ./certbot/etc:/usr/share/keys
+      - moodle_www-data:/var/www/html
+      - moodle_moodle-data:/var/www/moodledata
+    networks:
+      platform:
+        ipv4_address: 172.28.0.10
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.25'
+    #       memory: 2000M
+
+  certbot:
+    container_name: 'docker_certbot'
+    image: certbot/certbot
+    volumes:
+      - ./keys:/var/lib/letsencrypt
+      - ./nginx/letsencrypt:/data/letsencrypt
+      - ./certbot/etc:/etc/letsencrypt
+      - ./certbot/log:/var/log/letsencrypt
+    depends_on:
+      - nginx
+
+    networks:
+      - platform
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.025'
+    #       memory: 50M
+
+  db:
+    image: "registry1.dso.mil/ironbank/opensource/postgres/postgresql:17.4"
+    container_name: moodle_db
+    restart: always
+    environment:
+      POSTGRES_USER: "moodle"
+      POSTGRES_PASSWORD: "${MOODLE_DB_PASSWORD:?err}"
+      POSTGRES_DB: "moodle"
+    networks:
+      - moodle
+    volumes:
+      - moodle_db-data:/var/lib/postgresql
+    # ports:
+    #   - "25432:5432" # Needed to allow Moodle to connect to its DB
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.25'
+    #       memory: 2000M
+  
+  clamd:
+    image: "clamav/clamav:1.5"
+  #  image: "registry1.dso.mil/ironbank/opensource/clamav/clamav:1.5.1"
+    restart: always
+    ports: 
+      - 127.0.0.1:3310:3310
+    networks:
+      - platform
+    environment:
+      CLAMD_CONF_MaxFileSize: "4000M"
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.25'
+    #       memory: 1000M
+      
+  moodle:
+    build:
+      context: ../moodle
+    # image: bitnami/moodle:latest
+    restart: always
+    container_name: moodle
+    ports:
+      - 127.0.0.1:9000:9000
+    environment:
+      PGHOST: "db"
+      PG_DATABASE: "moodle"
+      PGUSER: ${MOODLE_DB_USER:-postgres}
+      PGPASSWORD: "${MOODLE_DB_PASSWORD:?err}"
+      PGPORT: ${MOODLE_DB_PORT:-5432}
+      HTTP_HOST: ${HOSTNAME:?err}
+      MOODLE_DB_TYPE: "${MOODLE_DB_TYPE:-pgsql}"
+      MOODLE_SITE_LONG_NAME: "${MOODLE_SITE_LONG_NAME:?err}"
+      MOODLE_SITE_SHORT_NAME: "${MOODLE_SITE_SHORT_NAME:?err}"
+      MOODLE_URL_SCHEME: "${MOODLE_URL_SCHEME:-http}"
+      MOODLE_HOST: https://${HOSTNAME:?err}
+      MOODLE_JWT_ASSIGN_RANDOM_PASSWORD: true
+      MOODLE_JWT_ASSIGN_RANDOM_PASSWORD_PROPERTY_FIRST: "sub"
+      MOODLE_JWT_ASSIGN_RANDOM_PASSWORD_PROPERTY_SECOND: "nonce"
+      MOODLE_ADMIN_USERNAME: "${MOODLE_ADMIN_USERNAME:?err}"
+      MOODLE_ADMIN_PASSWORD: "${MOODLE_ADMIN_PASSWORD:?err}"
+      MOODLE_ADMIN_EMAIL: "${MOODLE_ADMIN_EMAIL:?err}"
+      MOODLE_JWT_CHECK_ISSUER: true
+      MOODLE_JWT_ISSUER: "https://auth.dev.daas.teambespin.us/auth/realms/ADL"
+      MOODLE_JWT_EDIPI_PROPERTY: "usercertificate"
+    networks:
+      - platform
+      - moodle
+    volumes:
+      - moodle_www-data:/var/www/html
+      - moodle_moodle-data:/var/www/moodledata
+      - ./config.php:/var/www/html/config.php
+#      - ./php.ini:/usr/local/lib/php.ini
+    depends_on:
+      - db
+    extra_hosts:
+      - "moodle.local:172.28.0.10"
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1'
+    #       memory: 5000M
+      
+#   # cron:
+#   #   build: ./cron
+#   #   restart: always
+    
+  player:
+    restart: unless-stopped
+    # image: "registry1.dso.mil/ironbank/adl-initiative/catapult/cmi5-player:1.0.3"
+    build: ./player
+    depends_on:
+      - rdbms
+    volumes:
+      - ./player/service/index.js:/usr/src/app/index.js:ro
+      - ./player/service/knexfile.js:/usr/src/app/knexfile.js:ro
+      - ./player/service/plugins:/usr/src/app/plugins:ro
+      - ./player/service/lib:/usr/src/app/lib:ro
+      - ./player/migrations:/usr/src/app/migrations:ro
+      - ./player/seeds:/usr/src/app/seeds:ro
+      - catapult-player-content:/usr/src/app/var/content
+    environment:
+      - CONTENT_URL
+      - API_KEY
+      - API_SECRET
+      - TOKEN_SECRET
+      - LRS_ENDPOINT
+      - LRS_USERNAME
+      - LRS_PASSWORD
+      - LRS_XAPI_VERSIONs
+      - DB_HOST
+      - DB_NAME
+      - DB_USERNAME
+      - DB_PASSWORD
+      # - DATABASE_USER=catapult
+      # - DATABASE_USER_PASSWORD=quartz
+      # - DATABASE_NAME=catapult_player
+      - FIRST_TENANT_NAME
+      - PLAYER_API_ROOT
+      - PLAYER_STANDALONE_LAUNCH_URL_BASE
+      - PLAYER_ALTERNATE_AUTH_HEADER
+      - HOST_PORT
+      - NODE_TLS_REJECT_UNAUTHORIZED='0'
+    networks:
+      - platform
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.25'
+    #       memory: 2000M
+    extra_hosts:
+      - "${HOSTNAME}:172.28.0.10"
+  
+  rdbms:
+    restart: unless-stopped
+    image: mysql:8.0.31
+    networks:
+      - platform
+    volumes:
+      - catapult-player-data:/var/lib/mysql
+    environment:
+      - MYSQL_RANDOM_ROOT_PASSWORD=yes
+      - MYSQL_USER=catapult
+      - MYSQL_PASSWORD=quartz
+      - MYSQL_DATABASE=catapult_player
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.25'
+    #       memory: 1000M
+    command: [
+      "mysqld",
+
+      # provide for full UTF-8 support
+      "--character-set-server=utf8mb4",
+      "--collation-server=utf8mb4_unicode_ci",
+
+      # need the following because the mysql.js client lib doesn't yet support
+      # the newer default scheme used in MySQL 8.x
+      "--default-authentication-plugin=mysql_native_password"
+    ]
+
+  collabora:
+    # image: collabora/code:latest
+    image: registry1.dso.mil/ironbank/collabora-code/collabora-code:25.04.7.3.1
+    # build:
+    #   context: ./collabora-code
+    restart: always
+    # container_name: docker_col
+    container_name: collabora
+    # ports:
+    #   - "9980:9980" # Needed to allow Moodle to connect
+    networks:
+      - platform
+    environment:
+     - username=${COLLABORA_USERNAME}
+     - password=${COLLABORA_PASSWORD}
+     - server_name=${HOSTNAME}
+     - domain=${HOSTNAME}
+     - aliasgroup1=https://${HOSTNAME}
+     - dictionaries=en_GB enUS de_DE
+     - extra_params=
+          --o:user_interface.mode=compact
+          --o:logging.level=trace
+          --o:net.service_root=/collabora
+          --o:ssl.enable=false
+          --o:ssl.terminate=true
+    extra_hosts:
+      - "${HOSTNAME}:172.28.0.10"
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.25'
+    #       memory: 2000M
+
+#SQL LRS
+  sql-lrs-db:
+    image: "registry1.dso.mil/ironbank/opensource/postgres/postgresql:17.4"
+    restart: always
+    volumes:
+       - sqllrs_db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: lrsql_user
+      POSTGRES_PASSWORD: lrsql_password
+      POSTGRES_DB: lrsql_db
+    # ports:
+    #   - "25432:5432" # Needed to allow Moodle to connect to its DB
+    networks:
+      - platform
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.125'
+    #       memory: 500M
+
+  lrs:
+    image: yetanalytics/lrsql:latest
+    restart: always
+    command:
+      - /lrsql/bin/run_postgres.sh
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    depends_on:
+      - sql-lrs-db
+    environment:
+      LRSQL_API_KEY_DEFAULT: ${LRS_USERNAME}
+      LRSQL_API_SECRET_DEFAULT: ${LRS_PASSWORD}
+      LRSQL_ADMIN_USER_DEFAULT: ${LRS_ADMIN_USERNAME}
+      LRSQL_ADMIN_PASS_DEFAULT: ${LRS_ADMIN_PASSWORD}
+      LRSQL_DB_HOST: sql-lrs-db
+      LRSQL_DB_NAME: lrsql_db
+      LRSQL_DB_USER: lrsql_user
+      LRSQL_DB_PASSWORD: lrsql_password
+      # If Postgres is too slow to start, increase this
+      LRSQL_POOL_INITIALIZATION_FAIL_TIMEOUT: 10000
+      # Set to true if using dev UI, domain name, proxy server, etc.
+      LRSQL_ALLOW_ALL_ORIGINS: true
+      # Enable ClamAV Scanning
+      #LRSQL_ENABLE_CLAMAV: true
+      #LRSQL_CLAMAV_HOST: clamd
+      LRSQL_AUTHORITY_URL: https://moodle.local/sql-lrs
+      #LRSQL_URL_PREFIX: /sql-lrs/xapi
+      LRSQL_PROXY_PATH: /sql-lrs
+      #LRSQL_LOG_LEVEL: "ALL"
+      LRSQL_KEY_ENABLE_SELFIE: true
+    #  LRSQL_DB_PORT: 25432
+    networks:
+      - platform
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.125'
+    #       memory: 500M
+  
+  # myddleware:
+  #   build:
+  #     context: ./myddleware
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - ${myddleware_port:-30080}:80
+  #   environment:
+  #     - MYSQL_HOST=mysql
+  #     - MYSQL_DATABASE=myddleware
+  #     - MYSQL_ROOT_PASSWORD=myddleware
+  #   depends_on:
+  #     mysql:
+  #       condition: service_healthy
+  #   restart: always
+  #   networks:
+  #     - platform
+  #   extra_hosts:
+  #     - "${HOSTNAME}:172.28.0.10"
+
+  # mysql:
+  #   image: mysql:8.0.31
+  #   environment:
+  #     - MYSQL_DATABASE=myddleware
+  #     - MYSQL_ROOT_PASSWORD=myddleware
+  #     - MYSQL_USER=myddleware
+  #     - MYSQL_PASSWORD=myddleware
+  #   command: 
+  #     - --max_allowed_packet=524288000
+  #     - --wait_timeout=100
+  #     - --innodb_buffer_pool_size=1G
+  #     - --innodb_flush_method=O_DIRECT
+  #     - --innodb_flush_log_at_trx_commit=2
+  #     - --innodb_buffer_pool_instances=4
+  #     - --innodb_read_io_threads=4
+  #     - --innodb_write_io_threads=4
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql:delegated
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+  #   restart: always
+  #   networks:
+  #     - platform
+
+networks:
+  platform:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+  moodle:
+    driver: bridge
+
+volumes:
+#  letsencrypt:
+#    driver: local
+  moodle_db-data:
+    driver: local
+  moodle_www-data:
+    driver: local
+  moodle_moodle-data:
+    driver: local
+  catapult-player-data:
+    driver: local
+  catapult-player-content:
+    driver: local
+  sqllrs_db_data:
+    driver: local
+  mysql_data:
+    driver: local

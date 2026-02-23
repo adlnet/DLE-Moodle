@@ -1,0 +1,76 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cmi5-player-mysql
+spec:
+  revisionHistoryLimit: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      name: cmi5-player-mysql
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        name: cmi5-player-mysql
+    spec:
+      securityContext:
+        fsGroup: 27
+        runAsGroup: 27
+        runAsUser: 27
+      containers:
+      - image: mysql/mysql8
+        name: cmi5-player-mysql
+        envFrom:
+        - secretRef:
+            name: cmi5-player-db-credentials
+        env:
+        - name: MYSQL_USER
+          value: $(DATABASE_USER)
+        - name: MYSQL_PASSWORD
+          value: $(DATABASE_USER_PASSWORD)
+        - name: MYSQL_DATABASE
+          value: $(DATABASE_NAME)
+        - name: MYSQL_ROOT_PASSWORD
+          value: $(DATABASE_ROOT_PASSWORD)
+        - name: MYSQL_ROOT_HOST
+          value: '%'
+        resources:
+          limits:
+            cpu: 1
+            memory: 512Mi
+          requests:
+            cpu: 500m
+            memory: 512Mi
+        ports:
+        - containerPort: 3306
+        volumeMounts:
+        - name: mysql-persistent-storage
+          mountPath: /var/lib/mysql
+        - name: mysql-config
+          mountPath: /etc/my.cnf
+          subPath: my.cnf
+      volumes:
+      - name: mysql-persistent-storage
+        persistentVolumeClaim:
+          claimName: cmi5-player-mysql-pvc
+      - name: mysql-config
+        configMap:
+          defaultMode: 0444
+          name: cmi5-player-mysql-config
+          items:
+            - key: "my.cnf"
+              path: "my.cnf"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cmi5-player-mysql-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi

@@ -1,0 +1,13 @@
+.env
+.DS_Store
+.idea
+.phpunit.result.cache
+.phplint-cache
+clover.xml
+docker-compose.yaml
+Dockerfile-local
+vendor
+node_modules
+cypress/videos
+cypress/screenshots
+docker-compose.yml

@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cmi5-player
+spec:
+  revisionHistoryLimit: 1
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      name: cmi5-player
+  template:
+    metadata:
+      labels:
+        name: cmi5-player
+    spec:
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        fsGroup: 1001
+      containers:
+      - name: cmi5-player
+        image: catapult/cmi5-player
+        imagePullPolicy: Always
+        envFrom:
+        - configMapRef:
+            name: app-name
+        - secretRef:
+            name: app-db-credentials
+        - secretRef:
+            name: cmi5-player-db-credentials
+        env:
+        - name: API_KEY
+          value: "my-api-key"
+        - name: API_SECRET
+          value: "player"
+        - name: CONTENT_URL
+          value: "https://moodle.staging.dso.mil/cmi5/player/content"
+        - name: DB_HOST
+          value: cmi5-player-mysql
+        - name: DB_NAME
+          value: $(DATABASE_NAME)
+        - name: DB_USERNAME
+          value: $(DATABASE_USER)
+        - name: DB_PASSWORD
+          value: $(DATABASE_USER_PASSWORD)
+        - name: HOST_PORT
+          value: "3398"
+        - name: HOSTNAME
+          value: "cmi5-player"
+        - name: LRS_ENDPOINT
+          value: "http://sql-lrs/sql-lrs/xapi"
+        - name: LRS_USERNAME
+          value: "my-lrs-username"
+        - name: LRS_PASSWORD
+          value: "my-lrs-password"
+        - name: PLAYER_API_ROOT
+          value: "/cmi5/player"
+        - name: PLAYER_STANDALONE_LAUNCH_URL_BASE
+          value: "https://moodle.staging.dso.mil/cmi5/player"
+        - name: PLAYER_ALTERNATE_AUTH_HEADER
+          value: "cmi5Authorization"
+        - name: PLAYER_REQUIRE_STRICT_HEADERS
+          value: "false"
+        - name: TOKEN_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: cmi5-player-db-credentials
+              key: TOKEN_SECRET
+        volumeMounts:
+        - name: cmi5-claim
+          mountPath: /tmp
+        - name: cmi5-content-claim
+          mountPath: /usr/src/app/var/content
+      volumes:
+      - name: cmi5-claim
+        persistentVolumeClaim:
+          claimName: cmi5-claim
+      - name: cmi5-content-claim
+        persistentVolumeClaim:
+          claimName: cmi5-content-claim
